@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Magic For Muqaddas</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(145deg,#f9c6d5,#f8d8c5,#eac5df);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #805365;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.card {
+  width: 90%;
+  max-width: 430px;
+  min-height: 510px;
+  padding: 35px 23px;
+  margin: 25px 0;
+  border-radius: 28px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(255,255,255,.8);
+  box-shadow: 0 15px 45px #a45d7840;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: appear 1s ease;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 1.4;
+  color: #a45b7d;
+}
+
+h2 { color: #ad7087; }
+
+p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.flower {
+  font-size: 65px;
+  margin: 12px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+button {
+  background: linear-gradient(120deg,#bd7898,#e5a6b8);
+  color: white;
+  border: none;
+  border-radius: 35px;
+  padding: 15px 25px;
+  font-size: 16px;
+  margin-top: 18px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #a45d7840;
+  transition: .3s;
+}
+
+button:hover { transform: scale(1.06); }
+
+.small {
+  font-size: 14px;
+  color: #a77a8a;
+}
+
+.particle {
+  position: fixed;
+  top: -40px;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="screen">
+
+  <div class="flower">🌷</div>
+
+  <p>✨ A LITTLE SURPRISE FOR ✨</p>
+
+  <h1>Hey Muqaddas! 💗</h1>
+
+  <p>
+    Someone has created a little magical world
+    just to make you smile.
+  </p>
+
+  <button onclick="showPage(1)">
+    Open Your Surprise 🎁
+  </button>
+
+  <p class="small">A little magic is waiting for you ✨</p>
+
+</div>
+
+<script>
+
+const pages = [
+
+`
+<div class="flower">🦋</div>
+<h1>Welcome To Your Little World!</h1>
+<p>Muqaddas, today is all about beautiful moments, happy thoughts and lovely surprises.</p>
+<button onclick="showPage(2)">Continue 🌸</button>
+`,
+
+`
+<div class="flower">💌</div>
+<h1>A Little Message</h1>
+<p>Never forget how special you are. Your smile, your kindness and your beautiful personality make the world a little brighter.</p>
+<button onclick="showPage(3)">Read More ✨</button>
+`,
+
+`
+<div class="flower">🌹</div>
+<h1>Something To Remember</h1>
+<p>You deserve beautiful days, endless happiness, unexpected blessings and countless reasons to smile.</p>
+<button onclick="showPage(4)">One More Surprise 🎀</button>
+`,
+
+`
+<div class="flower">🎀</div>
+<h1>A Wish For You</h1>
+<p>May every new day bring something wonderful into your life. May your dreams bloom like flowers. 🌷</p>
+<button onclick="showPage(5)">Final Surprise 💖</button>
+`,
+
+`
+<div class="flower">✨💗✨</div>
+<h1>Stay Magical, Muqaddas!</h1>
+<p>Keep shining, keep smiling and always remember that you are one of a kind.</p>
+<h2>With lots of love 💕</h2>
+<p>ALIA ❤️ MUQADDAS</p>
+<button onclick="showPage(0)">Experience Again 🌸</button>
+`
+
+];
+
+function showPage(n) {
+  const screen = document.getElementById("screen");
+  screen.style.animation = "none";
+  screen.innerHTML = pages[n];
+  void screen.offsetWidth;
+  screen.style.animation = "appear 1s ease";
+}
+
+const decorations = ["💗","✨","🌸","🦋","💕"];
+
+for(let i=0; i<22; i++) {
+  const item = document.createElement("div");
+  item.className = "particle";
+  item.innerText = decorations[i % decorations.length];
+  item.style.left = Math.random()*100 + "vw";
+  item.style.animationDuration = (5 + Math.random()*7) + "s";
+  item.style.animationDelay = Math.random()*8 + "s";
+  item.style.fontSize = (15 + Math.random()*15) + "px";
+  document.body.appendChild(item);
+}
+
+</script>
+
+</body>
+</html>
